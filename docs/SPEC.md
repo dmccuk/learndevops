@@ -60,7 +60,7 @@ A free, open-source DevOps learning website, hosted on GitHub Pages, at `learnde
 | IaC taught | Terraform as the default, with a note in each IaC unit that OpenTofu commands are drop-in equivalents |
 | AWS default region | `eu-west-2` (London), configurable |
 | Language | UK English throughout |
-| Licence | Code: MIT. Written content: CC BY 4.0 (see section 17) |
+| Licence | Code: MIT. Written content: CC BY-NC-SA 4.0 (see sections 17 and 19.4) |
 | Analytics | None |
 
 ### 2.1 Refreshing the existing repo
@@ -137,7 +137,7 @@ learndevops/
 ├── package.json
 ├── CLAUDE.md                        # short guide for future Claude Code sessions
 ├── LICENSE                          # MIT (code)
-├── LICENSE-CONTENT                  # CC BY 4.0 (written content)
+├── LICENSE-CONTENT                  # CC BY-NC-SA 4.0 (written content)
 └── README.md
 ```
 
@@ -845,7 +845,7 @@ Progress ticks, Open Graph images, JSON-LD, full glossary, final accessibility a
 | --- | --- | --- |
 | Repo name | Rename `dmccuk/devops_tools_course` to `dmccuk/learndevops` (section 2.1) | Decided |
 | Owner name, photo and bio | Dennis McCarthy, photo in `src/assets/`, bio on the home and About pages | Decided |
-| Content licence | CC BY 4.0 (code MIT) | Yes |
+| Content licence | CC BY-NC-SA 4.0 (code MIT) | Decided, November 2026 |
 | Kubernetes Gateway API implementation for K7 | An actively maintained implementation that works on kind (for example Envoy Gateway); verify maintenance status first | Yes |
 | Policy engine for S3 | Kyverno | No |
 | Log store for O3 | Grafana Loki | No |
@@ -918,7 +918,9 @@ TODO(owner): check Supabase's current free-plan limits and pricing on its offici
 
 ### 19.4 Content licence and monetisation
 
-The written content is currently CC BY 4.0, which lets anyone reuse it, including commercially. **Decide before most units are written:** if the owner wants to keep commercial rights to the lessons, switch new content to **CC BY-NC 4.0**. A change only applies going forward; content already published under CC BY stays reusable under CC BY. Code stays MIT either way.
+**Decided November 2026:** written content is licensed under **CC BY-NC-SA 4.0**. Others may share and adapt it with credit, but may not use it commercially, and must share their changes under the same licence. The owner keeps the right to use it commercially, for example in paid training. Contributors grant the owner that right in `docs/CONTRIBUTING.md`.
+
+The change applies going forward. Content published up to commit `bd10e6f` was released under CC BY 4.0, and those versions stay reusable under CC BY 4.0. Code stays MIT.
 
 ### 19.5 Ways to earn from the course
 

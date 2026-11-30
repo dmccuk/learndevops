@@ -39,4 +39,12 @@ All unit, track, path and project data lives in `src/data/curriculum.yaml`. See 
 
 ## Licences
 
-By contributing, you agree that your code is released under the [MIT licence](../LICENSE) and your written content under [CC BY 4.0](../LICENSE-CONTENT).
+Code is licensed under the [MIT licence](../LICENSE). Written content is licensed under [CC BY-NC-SA 4.0](../LICENSE-CONTENT). By opening a pull request, you agree that:
+
+- your contribution is your own work, or you have the right to share it;
+- your code is released under the MIT licence, and your written content under CC BY-NC-SA 4.0, like the rest of the project; and
+- Dennis McCarthy may also use, change and license your written content under other terms, including commercially, so the course's future isn't blocked by any one contribution.
+
+You keep the copyright in your contribution, and you're credited for it.
+
+TODO(owner): have the contribution terms above checked by someone qualified before relying on them.

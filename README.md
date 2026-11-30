@@ -46,7 +46,7 @@ See [`docs/`](docs/) for the full specification, the style guide and how to cont
 ## Licences
 
 - Code: [MIT](LICENSE)
-- Written content: [CC BY 4.0](LICENSE-CONTENT)
+- Written content: [CC BY-NC-SA 4.0](LICENSE-CONTENT). You may share and adapt it with credit, but not use it commercially (for example in paid training), and your changes must use the same licence.
 
 ## Contributing and security
 
