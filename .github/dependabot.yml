@@ -12,6 +12,15 @@ updates:
       # accepts a newer major version.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+  # Ansible on the lab control node (labs/_fleet/requirements.txt).
+  - package-ecosystem: pip
+    directory: /labs/_fleet
+    schedule:
+      interval: weekly
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:

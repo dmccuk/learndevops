@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs one lab command for one unit. Learners use ./start, ./check and
+# ./cleanup, which call this. Maintainers and CI also use:
+#
+#   bin/ld-lab solve <unit>   apply the unit's solution
+#   bin/ld-lab test <unit>    prove the lab works from start to cleanup
+set -euo pipefail
+
+LD_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export LD_ROOT
+
+# shellcheck source=/dev/null
+. "$LD_ROOT/labs/_lib/lab.sh"
+
+lab_main "$@"

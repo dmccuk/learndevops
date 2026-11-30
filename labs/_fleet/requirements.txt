@@ -1,0 +1,5 @@
+# Ansible on the control node. Pinned so every learner gets the same versions.
+# Last checked: 30 November 2026 (https://pypi.org/project/ansible-core/,
+# https://pypi.org/project/ansible-lint/).
+ansible-core==2.22.0
+ansible-lint==26.11.1

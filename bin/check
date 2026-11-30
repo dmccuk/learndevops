@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# ./check <unit-id>. See ./check --help.
+set -euo pipefail
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ld-lab" check "$@"

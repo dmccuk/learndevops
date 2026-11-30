@@ -1,0 +1,22 @@
+{
+	"name": "Learn DevOps",
+	"image": "mcr.microsoft.com/devcontainers/base:3.0.9-ubuntu26.04",
+	"features": {
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"hostRequirements": {
+		"cpus": 2,
+		"memory": "8gb"
+	},
+	"postCreateCommand": "bash .devcontainer/post-create.sh",
+	"remoteEnv": {
+		"PATH": "${containerWorkspaceFolder}/bin:${containerEnv:PATH}"
+	},
+	"forwardPorts": [8081, 8082, 8083],
+	"portsAttributes": {
+		"8081": { "label": "Lab server ld-web1", "onAutoForward": "silent" },
+		"8082": { "label": "Lab server ld-web2", "onAutoForward": "silent" },
+		"8083": { "label": "Lab server ld-lb1", "onAutoForward": "silent" }
+	}
+}

@@ -1,0 +1,8 @@
+# Copy this folder to labs/<unit-id>/ to start a new lab.
+# See docs/writing-a-unit.md.
+id: TEMPLATE
+runsIn: fleet             # browser | codespaces | codespaces-4core | fleet | laptop | aws
+cluster: none             # own | shared | none
+needs: [docker]           # tools that must be installed
+fleet: [control, web1]    # servers to start: control, web1, web2, lb1, db1
+aws: false
