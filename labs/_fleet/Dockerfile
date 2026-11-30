@@ -16,6 +16,14 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-learndevops \
 	&& echo 'APT::Update::Error-Mode "any";' >> /etc/apt/apt.conf.d/80-learndevops
 
+# Optional: fetch packages from a mirror, for networks that can't reach
+# Ubuntu's own servers. Set LD_APT_MIRROR before ./start, for example:
+#   LD_APT_MIRROR=http://azure.archive.ubuntu.com/ubuntu ./start a1
+ARG APT_MIRROR=""
+RUN if [ -n "$APT_MIRROR" ]; then \
+		sed -i -E "s#https?://(archive|security)[.]ubuntu[.]com/ubuntu/?#$APT_MIRROR/#g" /etc/apt/sources.list.d/ubuntu.sources; \
+	fi
+
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends \
 		ca-certificates \

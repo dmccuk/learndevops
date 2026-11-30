@@ -57,14 +57,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Test every lab that runs in Codespaces or on the fleet
+        env:
+          # GitHub's runners are in Azure, so use Ubuntu's mirror there.
+          LD_APT_MIRROR: http://azure.archive.ubuntu.com/ubuntu
         run: |
           docker version
           docker compose version
-          echo "--- network check (temporary)"
-          for url in http://archive.ubuntu.com https://archive.ubuntu.com http://azure.archive.ubuntu.com http://security.ubuntu.com; do
-            echo "$url: $(curl -sS -o /dev/null -m 15 -w '%{http_code}' "$url/ubuntu/dists/resolute/InRelease" 2>&1 || true)"
-          done
-          grep -rhE '^(URIs|deb) ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | sort -u || true
           for file in labs/*/lab.yaml; do
             unit="$(basename "$(dirname "$file")")"
             if grep -Eq '^runsIn:[[:space:]]*(fleet|codespaces)\b' "$file"; then
@@ -96,4 +94,4 @@ jobs:
         run: npx --yes @devcontainers/cli@0.91.0 exec --workspace-folder . bash -c 'start --list && shellcheck --version'
 
       - name: Run the template lab in the devcontainer
-        run: npx --yes @devcontainers/cli@0.91.0 exec --workspace-folder . bin/ld-lab test _template
+        run: npx --yes @devcontainers/cli@0.91.0 exec --workspace-folder . --remote-env LD_APT_MIRROR=http://azure.archive.ubuntu.com/ubuntu bin/ld-lab test _template

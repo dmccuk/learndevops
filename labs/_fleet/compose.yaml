@@ -12,6 +12,8 @@ x-server: &server
   build:
     context: .
     target: server
+    args:
+      APT_MIRROR: "${LD_APT_MIRROR:-}"
   privileged: true
   tmpfs:
     - /run
@@ -27,6 +29,8 @@ services:
     build:
       context: .
       target: control
+      args:
+        APT_MIRROR: "${LD_APT_MIRROR:-}"
     container_name: ld-control
     hostname: ld-control
     ports:

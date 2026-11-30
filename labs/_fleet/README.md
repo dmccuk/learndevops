@@ -48,6 +48,16 @@ From `ld-control`, reach the other servers by name, for example `ssh ld-web1`.
 - **In GitHub Codespaces**, using the Docker that the devcontainer provides. Nothing to install.
 - **On your own computer**, with Docker and Docker Compose version 2. On Windows, run the lab commands inside WSL, not Git Bash.
 
+## Networks that block Ubuntu's package servers
+
+The images download packages from `archive.ubuntu.com` when they build. If your network blocks it, or it is down, point the build at a mirror:
+
+```sh
+LD_APT_MIRROR=http://azure.archive.ubuntu.com/ubuntu ./start a1
+```
+
+Use your organisation's own mirror if it has one. The servers then use the same mirror when you install packages on them.
+
 ## Limits and safety
 
 - The servers share your computer's kernel. They are lighter than virtual machines but not identical: kernel modules, reboots and low-level networking need a real virtual machine.
