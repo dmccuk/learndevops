@@ -12,6 +12,10 @@ FROM ubuntu:26.04 AS server
 ENV container=docker
 ARG DEBIAN_FRONTEND=noninteractive
 
+# Retry downloads, and stop if the package lists can't be fetched.
+RUN printf '%s
+' 'Acquire::Retries "5";' 'APT::Update::Error-Mode "any";' > /etc/apt/apt.conf.d/80-learndevops
+
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends \
 		ca-certificates \

@@ -60,6 +60,14 @@ jobs:
         run: |
           docker version
           docker compose version
+          echo "--- network check (temporary)"
+          curl -sS -o /dev/null -m 15 -w 'host http archive: %{http_code}
+' http://archive.ubuntu.com/ubuntu/dists/resolute/InRelease || true
+          curl -sS -o /dev/null -m 15 -w 'host https archive: %{http_code}
+' https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease || true
+          curl -sS -o /dev/null -m 15 -w 'host azure mirror: %{http_code}
+' http://azure.archive.ubuntu.com/ubuntu/dists/resolute/InRelease || true
+          grep -rh '^URIs\|^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | sort -u || true
           for file in labs/*/lab.yaml; do
             unit="$(basename "$(dirname "$file")")"
             if grep -Eq '^runsIn:[[:space:]]*(fleet|codespaces)\b' "$file"; then
