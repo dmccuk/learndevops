@@ -1,0 +1,15 @@
+# Each server makes its own SSH host keys the first time it starts, so no
+# private keys are stored in the image.
+[Unit]
+Description=Create SSH host keys on first start
+DefaultDependencies=no
+Before=ssh.socket ssh.service
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh-keygen -A
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

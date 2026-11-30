@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# ./cleanup <unit-id>. See ./cleanup --help.
+set -euo pipefail
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bin/ld-lab" cleanup "$@"

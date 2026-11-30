@@ -9,8 +9,8 @@ Learn DevOps (learndevops.co.uk) is a free, open-source DevOps course: 60 short 
 - `npm run check`: `astro check`, contrast check, banned-words check, markdown lint
 - `npm run check:links`: link check against the built site (build first; `-- --internal-only` skips external sites)
 - `npm run sync`: create stub pages for new entries in `src/data/curriculum.yaml` and sync unit titles
-- `./start --list`: list lab units (arrives in milestone 2)
-- Lab CI locally: see `.github/workflows/labs.yml` (arrives in milestone 2)
+- `./start --list`: list lab units. `./start <unit>`, `./check <unit>` and `./cleanup <unit>` run a lab
+- `bin/ld-lab test <unit>`: prove a lab works from start to cleanup (needs Docker; the `Labs` workflow runs it in CI)
 
 Astro needs Node.js 22.22 or later. CI uses Node 24 (`.nvmrc`).
 
@@ -21,6 +21,8 @@ Astro needs Node.js 22.22 or later. CI uses Node 24 (`.nvmrc`).
 - Internal links in components must use `url()` from `src/lib/url.ts` so they respect the base path. Root-relative Markdown links in MDX (`[x](/start-here/)`) are prefixed automatically.
 - Colour tokens live in `src/styles/theme.css`. Add any new foreground/background pair to `scripts/check-contrast.mjs`.
 - Starlight component overrides are in `src/components/starlight/`.
+
+- Labs live in `labs/<unit-id>/` (copy `labs/_template/`). The lab commands are in `bin/` and `labs/_lib/`, and the multi-machine lab is in `labs/_fleet/`.
 
 To add a unit, follow `docs/writing-a-unit.md`.
 

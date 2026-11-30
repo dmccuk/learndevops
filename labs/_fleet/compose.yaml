@@ -1,0 +1,71 @@
+# The multi-machine lab (spec section 9.6). Started by ./start, which picks
+# the servers a unit needs. Don't run this file by hand: ./start also sets up
+# the SSH keys.
+#
+# The servers run systemd, which needs privileged containers. That is fine on
+# your own computer or codespace. Don't run this lab on a shared machine.
+
+name: ld-fleet
+
+x-server: &server
+  image: ld-fleet-server:local
+  build:
+    context: .
+    target: server
+  privileged: true
+  tmpfs:
+    - /run
+    - /run/lock
+    - /tmp
+  networks:
+    - fleet
+
+services:
+  control:
+    <<: *server
+    image: ld-fleet-control:local
+    build:
+      context: .
+      target: control
+    container_name: ld-control
+    hostname: ld-control
+    ports:
+      - "127.0.0.1:2200:22"
+    volumes:
+      # The unit's files, shared between this computer and the control node.
+      - "${LD_UNIT_WORKSPACE:?Run ./start instead of using this file directly}:/home/learner/work"
+
+  web1:
+    <<: *server
+    container_name: ld-web1
+    hostname: ld-web1
+    ports:
+      - "127.0.0.1:2201:22"
+      - "127.0.0.1:8081:80"
+
+  web2:
+    <<: *server
+    container_name: ld-web2
+    hostname: ld-web2
+    ports:
+      - "127.0.0.1:2202:22"
+      - "127.0.0.1:8082:80"
+
+  lb1:
+    <<: *server
+    container_name: ld-lb1
+    hostname: ld-lb1
+    ports:
+      - "127.0.0.1:2203:22"
+      - "127.0.0.1:8083:80"
+
+  db1:
+    <<: *server
+    container_name: ld-db1
+    hostname: ld-db1
+    ports:
+      - "127.0.0.1:2204:22"
+
+networks:
+  fleet:
+    name: ld-fleet
