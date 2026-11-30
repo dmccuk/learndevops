@@ -8,7 +8,7 @@
 name: ld-fleet
 
 x-server: &server
-  image: ld-fleet-server:local
+  image: "ld-fleet-server:${LD_FLEET_TAG:-local}"
   build:
     context: .
     target: server
@@ -25,7 +25,7 @@ x-server: &server
 services:
   control:
     <<: *server
-    image: ld-fleet-control:local
+    image: "ld-fleet-control:${LD_FLEET_TAG:-local}"
     build:
       context: .
       target: control

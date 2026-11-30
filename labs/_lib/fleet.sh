@@ -18,8 +18,18 @@ fleet_port() {
 	esac
 }
 
+# A tag that changes only when the image files do. An image is built once per
+# tag, so running ./start again never rebuilds or replaces running servers.
+fleet_tag() {
+	{
+		cat "$FLEET_DIR/Dockerfile" "$FLEET_DIR/requirements.txt" "$FLEET_DIR/ld-hostkeys.service"
+		printf '%s' "${LD_APT_MIRROR:-}"
+	} | cksum | cut -d ' ' -f 1
+}
+
 fleet_compose() {
-	LD_UNIT_WORKSPACE="$LD_WORKSPACE_DIR" docker compose -f "$FLEET_DIR/compose.yaml" "$@"
+	LD_FLEET_TAG="$(fleet_tag)" LD_UNIT_WORKSPACE="$LD_WORKSPACE_DIR" \
+		docker compose -f "$FLEET_DIR/compose.yaml" "$@"
 }
 
 fleet_require_docker() {
@@ -185,8 +195,10 @@ fleet_up() {
 	fi
 
 	say "Starting the servers: $*"
-	say "The first start builds the server images, which takes a few minutes."
-	fleet_compose up --detach --build "$@"
+	if ! docker image inspect "ld-fleet-server:$(fleet_tag)" >/dev/null 2>&1; then
+		say "Building the server images first. This takes a few minutes, and happens once."
+	fi
+	fleet_compose up --detach "$@"
 
 	for server in "$@"; do
 		fleet_wait_booted "$server"
